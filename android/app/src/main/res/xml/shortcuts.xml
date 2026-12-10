@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="continue" android:enabled="true" android:icon="@drawable/sc_cont"
+        android:shortcutShortLabel="@string/cont" android:shortcutLongLabel="@string/cont_long">
+        <intent android:action="android.intent.action.VIEW" android:data="quietkitchen://continue"
+            android:targetPackage="io.github.mtyoung99.quietkitchen"
+            android:targetClass="io.github.mtyoung99.quietkitchen.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="daily" android:enabled="true" android:icon="@drawable/sc_daily"
+        android:shortcutShortLabel="@string/daily" android:shortcutLongLabel="@string/daily_long">
+        <intent android:action="android.intent.action.VIEW" android:data="quietkitchen://daily"
+            android:targetPackage="io.github.mtyoung99.quietkitchen"
+            android:targetClass="io.github.mtyoung99.quietkitchen.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="book" android:enabled="true" android:icon="@drawable/sc_book"
+        android:shortcutShortLabel="@string/book" android:shortcutLongLabel="@string/book">
+        <intent android:action="android.intent.action.VIEW" android:data="quietkitchen://book"
+            android:targetPackage="io.github.mtyoung99.quietkitchen"
+            android:targetClass="io.github.mtyoung99.quietkitchen.MainActivity" />
+    </shortcut>
+</shortcuts>

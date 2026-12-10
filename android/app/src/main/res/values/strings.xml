@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Quiet Kitchen</string>
+    <string name="cont">Continue</string>
+    <string name="cont_long">Continue cooking</string>
+    <string name="daily">Today</string>
+    <string name="daily_long">Receta del día</string>
+    <string name="book">Recetario</string>
+</resources>

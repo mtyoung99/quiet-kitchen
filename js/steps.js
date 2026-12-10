@@ -340,6 +340,7 @@ const STEPS=(()=>{
   };
 
   /* ====================== wait: let it simmer, rise or bake ====================== */
+  const MELT={dice:1,grain:1,pile:1};
   KINDS.wait={
     init(step,K,sv){let el=sv?sv.el:0;if(sv&&sv.at)el+=Math.max(0,Math.min(step.secs,(Date.now()-sv.at)/1000));const C=step.in?pot(K,step.in):null;return{el:Math.min(el,step.secs),peek:0,base:C?POT.color(C):null}},
     geo(st,K,step){return{g:stage(K,step.oven?.47:.5,step.oven?.27:.3,step.oven?.33:.36)}},
@@ -354,7 +355,7 @@ const STEPS=(()=>{
         if(st.peek<.5){c.save();c.globalAlpha=1-st.peek*2;const top=m.y-g.R*(.5*k);c.beginPath();c.moveTo(m.x-g.R*1.15,m.y+g.R*.15);c.quadraticCurveTo(m.x-g.R*.9,top-g.R*.1,m.x,top);c.quadraticCurveTo(m.x+g.R*.9,top-g.R*.1,m.x+g.R*1.15,m.y+g.R*.15);c.quadraticCurveTo(m.x,m.y+g.R*.35,m.x-g.R*1.15,m.y+g.R*.15);c.fillStyle='#f3efe6';c.fill();
           c.clip();for(let i=-4;i<=4;i++)line(c,[[m.x+i*g.R*.3,top-g.R],[m.x+i*g.R*.3,m.y+g.R*.6]],i%2?'#d63c3c':'#2f7a4a',g.R*.06);c.restore()}}
       else{const C=pot(K,step.in),Dp={...C};if(step.to){const from=st.base||{c:step.to,o:.5};Dp.mix=[{c:mix(from.c,step.to,pr),a:Math.max(.3,POT.liquid(C)),o:lerp(from.o,step.o==null?.95:step.o,pr)}]}
-        if(step.cook)Dp.ch=C.ch.map(k=>k.k==='whole'&&pr>.5?{...k,f:'cocido'}:k);
+        Dp.ch=C.ch.map(k=>step.cook&&k.k==='whole'&&pr>.5?{...k,f:'cocido'}:MELT[k.k]?{...k,s:(k.s||1)*(1-pr*.85),al:1-pr}:k);
         VES.draw(c,step.in,g,Dp,{t:K.t,bubbles:true,lid:step.lid&&st.peek<.3,steam:1});
         // a soft flame under the pot
         c.save();c.globalAlpha=.55+.15*Math.sin(K.t*7);for(let i=-2;i<=2;i++){const fx=g.cx+i*g.R*.22;c.beginPath();c.moveTo(fx-g.R*.07,g.cy+g.R*1.12);c.quadraticCurveTo(fx,g.cy+g.R*(.95+.04*Math.sin(K.t*9+i)),fx+g.R*.07,g.cy+g.R*1.12);c.fillStyle=i%2?'#ffb347':'#5aa0ff';c.fill()}c.restore()}
@@ -363,7 +364,7 @@ const STEPS=(()=>{
     },
     prog:(st,step)=>Math.min(1,st.el/step.secs),
     done:(st,step)=>st.el>=step.secs,
-    finish(st,K,step){if(!step.in)return;const C=pot(K,step.in);if(step.to)POT.settle(C,step.to,step.o);if(step.cook)for(const k of C.ch)if(k.k==='whole')k.f='cocido';C.lid=false},
+    finish(st,K,step){if(!step.in)return;const C=pot(K,step.in);if(step.to)POT.settle(C,step.to,step.o);C.ch=C.ch.filter(k=>!MELT[k.k]);if(step.cook)for(const k of C.ch)if(k.k==='whole')k.f='cocido';C.lid=false},
     demo:()=>null,
     save:st=>({el:+st.el.toFixed(1),at:Date.now()}),
     words:step=>step.oven?['horno','charola']:step.rise?['masa','servilleta','tazon']:[step.in]
@@ -487,7 +488,8 @@ const STEPS=(()=>{
       if(b&&b.w==='tortilla'&&it.w==='pollo')return['tortilla',{fill:'pollo',seed:i}];
       if(b&&b.w==='bun')return['concha',{seed:i}];
       return[it.w,{f:it.f,seed:i}]},
-    sizeK(step){const it=this.item(step);return it.f==='rebanada'?1:it.w==='cubierta'?1.1:1},
+    flatK:step=>step.on==='plato'&&step.base&&step.base.w==='tortilla'?.74:1,
+    sizeK(step){const it=this.item(step);return it.f==='rebanada'?1:it.w==='cubierta'?1.1:this.flatK(step)},
     free(st){return st.f.map((f,i)=>!f&&!st.fly.some(q=>q.j===i)?i:-1).filter(i=>i>=0)},
     down(st,K,p,step){const{P,s,src}=this.geo(st,K,step);if(D(p.x,p.y,src.x,src.y)<src.s*.7){st.drag={x:p.x,y:p.y,mv:0};K.fx('pick');return}
       const fr=this.free(st);for(const j of fr)if(D(p.x,p.y,P[j][0],P[j][1])<s*.45){st.fly.push({j,x:src.x,y:src.y,t:0});return}},
@@ -498,7 +500,7 @@ const STEPS=(()=>{
     tick(st,K,dt,step){for(const q of st.fly){q.t+=dt/.35;if(q.t>=1&&!q.done){q.done=true;st.f[q.j]=true;K.fx('place');K.buzz(8);if(st.f.filter(Boolean).length===1)K.say(this.item(step).w);K.changed()}}st.fly=st.fly.filter(q=>!q.done)},
     draw(st,K,c,step){const{g,P,s,src}=this.geo(st,K,step),b=step.base,it=this.item(step);VES.surfaceDraw(c,step.on,g,K.t);
       P.forEach((q,i)=>{if(st.f[i]){const[w,o]=this.placed(step,i);ART.ing(c,w,q[0],q[1],s*this.sizeK(step),o)}
-        else{if(b)ART.ing(c,b.w,q[0],q[1],s,{seed:i,c:'#efdcb0'});c.save();c.setLineDash([4,5]);c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=2;E(c,q[0],q[1],s*.3,s*.22);c.stroke();c.restore()}});
+        else{if(b)ART.ing(c,b.w,q[0],q[1],s*this.flatK(step),{seed:i,c:'#efdcb0'});c.save();c.setLineDash([4,5]);c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=2;E(c,q[0],q[1],s*.3,s*.22);c.stroke();c.restore()}});
       for(const q of st.fly){const e=ease(q.t),[w,o]=this.placed(step,q.j);const x=lerp(q.x,P[q.j][0],e),y=lerp(q.y,P[q.j][1],e)-Math.sin(q.t*Math.PI)*s*.3;if(b&&w!==it.w)ART.ing(c,it.w,x,y,s*.6,{f:it.f});else ART.ing(c,w,x,y,s*this.sizeK(step),o)}
       const left=this.free(st).length;if(left){ART.ing(c,it.w,src.x,src.y,src.s,{f:it.f,seed:9});label(c,K,wordOf(it.w),src.x,src.y+src.s*.5,K.W*.6)}
       if(st.drag)ART.ing(c,it.w,st.drag.x,st.drag.y,s*.7,{f:it.f})},
@@ -519,12 +521,12 @@ const STEPS=(()=>{
     tick(st,K,dt){st.a=st.a.map(a=>Math.min(1,a+dt/.45))},
     draw(st,K,c,step){const{g,P,s}=this.geo(st,K,step),roll=step.mode==='roll';VES.surfaceDraw(c,step.on,g,K.t);
       P.forEach((q,i)=>{const[x,y]=q,a=st.a[i];
-        if(!st.f[i]){ART.ing(c,'tortilla',x,y,s,{fill:step.fill,seed:i,char:step.on==='comal'?.2:.6});
+        const fk=step.on==='plato'&&!roll?.74:step.on==='plato'?.74+.26*(st.f[i]?ease(a):0):1;if(!st.f[i]){ART.ing(c,'tortilla',x,y,s*fk,{fill:step.fill,seed:i,char:step.on==='comal'?.2:.6});
           c.save();c.globalAlpha=.55+.3*Math.sin(K.t*4+i);c.strokeStyle='#fff';c.lineWidth=3;c.lineCap='round';c.lineJoin='round';
           if(roll){for(const k of[0,1]){const yy=y+s*.12-k*s*.12;c.beginPath();c.moveTo(x-s*.1,yy);c.lineTo(x,yy-s*.08);c.lineTo(x+s*.1,yy);c.stroke()}}
           else{for(const k of[0,1]){const xx=x+s*.06-k*s*.12;c.beginPath();c.moveTo(xx,y-s*.09);c.lineTo(xx-s*.08,y);c.lineTo(xx,y+s*.09);c.stroke()}}c.restore();return}
         if(a<1){const e=ease(a);c.save();
-          if(roll){c.translate(x,y);c.scale(1,1-e*.62);ART.ing(c,'tortilla',0,0,s,{fill:step.fill,seed:i,char:.6});c.restore();c.save();c.globalAlpha=e;ART.ing(c,'tortilla',x,y,s,{roll:1,fill:step.fill,seed:i});c.restore()}
+          if(roll){c.translate(x,y);c.scale(1,1-e*.62);ART.ing(c,'tortilla',0,0,s*fk,{fill:step.fill,seed:i,char:.6});c.restore();c.save();c.globalAlpha=e;ART.ing(c,'tortilla',x,y,s,{roll:1,fill:step.fill,seed:i});c.restore()}
           else{c.beginPath();c.rect(x-s,y-s,s,s*2);c.clip();ART.ing(c,'tortilla',x,y,s,{fill:step.fill,seed:i,char:.2});c.restore();c.save();c.translate(x,y);c.scale(Math.cos(e*Math.PI),1);c.beginPath();c.rect(0,-s,s,s*2);c.clip();ART.ing(c,'tortilla',0,0,s,{fill:Math.cos(e*Math.PI)>0?step.fill:'none',seed:i,char:.3});c.restore()}
           return}
         c.save();if(!roll){c.translate(x,y);c.rotate(-Math.PI/2);c.translate(-x,-y)}ART.ing(c,'tortilla',roll?x:x-s*.0,roll?y:y,s,roll?{roll:1,fill:step.fill,seed:i}:{fold:1,fill:step.fill,seed:i,char:.2});c.restore()})},

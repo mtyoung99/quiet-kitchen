@@ -108,7 +108,7 @@ const VES=(()=>{
       const cs=Math.cos(rot),sn=Math.sin(rot);
       const order=C.ch.map((k,i)=>[k,i]).sort((A,B)=>A[0].v-B[0].v);
       for(const[k]of order){const u=k.u*cs-k.v*sn,v=k.u*sn+k.v*cs;chunk(c,k,sf.x+u*sf.rx*.78,sf.y+v*sf.ry*.78,s,rot)}
-      if(C.foam>0){c.globalAlpha=Math.min(1,C.foam);const R=rng(9);for(let i=0;i<34;i++){const a=R()*TAU,d=Math.sqrt(R())*.85;fillE(c,sf.x+Math.cos(a+rot*.3)*sf.rx*d,sf.y+Math.sin(a+rot*.3)*sf.ry*d,s*(.25+R()*.35)*(.5+C.foam*.5),s*(.2+R()*.25)*(.5+C.foam*.5),i%3?'#f2e2cc':'#e6cdb0')}c.globalAlpha=1}
+      if(C.foam>0){c.globalAlpha=Math.min(1,C.foam)*.9;ART.blob(c,sf.x,sf.y,sf.rx*.86,7,.08,12,sf.ry/sf.rx);const fg=c.createRadialGradient(sf.x-sf.rx*.2,sf.y-sf.ry*.3,2,sf.x,sf.y,sf.rx);fg.addColorStop(0,'#e9cfae');fg.addColorStop(1,'#b98a62');c.fillStyle=fg;c.fill();const R=rng(9);c.strokeStyle='rgba(255,245,230,.6)';c.lineWidth=1;for(let i=0;i<22;i++){const a=R()*TAU,d=Math.sqrt(R())*.75;E(c,sf.x+Math.cos(a+rot*.3)*sf.rx*d,sf.y+Math.sin(a+rot*.3)*sf.ry*d,s*(.08+R()*.12),s*(.06+R()*.08));c.stroke()}c.globalAlpha=1}
       c.restore();
     }else{
       const sf=surface(m,lv);c.save();sidePath(c,type,g);c.clip();
@@ -235,8 +235,8 @@ const VES=(()=>{
     return{lid:()=>{ // the top plate, hinged at the back, closing as p goes 0..1
       const yc=cy-(1-p)*R*.95,ryp=ry*(.95-(1-p)*.0)+ (1-p)*R*.45;
       fillE(c,cx,yc+R*.06*p,R*1.0,ryp,'#55555a');fillE(c,cx,yc,R*.96,ryp*.94,'#7f7f85');fillE(c,cx-R*.2,yc-ryp*.3,R*.4,ryp*.2,'rgba(255,255,255,.18)');
-      // the lever: from the right side, swinging down over the top
-      const a=-1.9+p*2.3,lx=cx+R*1.02,ly=cy;c.save();c.translate(lx,ly);c.rotate(a);rrect(c,-R*.06,-R*1.25,R*.12,R*1.25,R*.06);c.fillStyle='#3a3a3e';c.fill();rrect(c,-R*.09,-R*1.35,R*.18,R*.28,R*.08);c.fillStyle='#8a5a2c';c.fill();c.restore();
+      // the lever: pivots at the front right, swings from standing up to lying across the top
+      const a=.55-p*2.15,lx=cx+R*.92,ly=cy+ry*.55;c.save();c.translate(lx,ly);c.rotate(a);rrect(c,-R*.06,-R*1.3,R*.12,R*1.3,R*.06);c.fillStyle='#3a3a3e';c.fill();rrect(c,-R*.1,-R*1.42,R*.2,R*.34,R*.09);c.fillStyle='#8a5a2c';c.fill();c.restore();fillE(c,lx,ly,R*.09,R*.07,'#2a2a2e');
     }};
   }
   function horno(c,g,glow,t){
