@@ -1,0 +1,22 @@
+{
+  "name": "Quiet Kitchen",
+  "short_name": "Quiet Kitchen",
+  "description": "A calm cooking game for phones: make Mexican home dishes step by step with your fingers and learn the Spanish words as you go. No timer, no failing.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3ead8",
+  "theme_color": "#f3ead8",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Keep cooking", "url": "./#continue", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Recipe of the day", "url": "./#daily", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Cookbook", "url": "./#book", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
+  ]
+}
