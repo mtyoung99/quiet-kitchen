@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Quiet Kitchen</title>
+<meta name="claude:search" content="Quiet Kitchen, a calm Mexican home-cooking game for phones: chop, stir, knead, press tortillas, flip on the comal and plate at your own pace with touch gestures. No timer and no way to fail; it saves mid-recipe. 18 recipes (tortillas, salsas, guacamole, enchiladas, agua de jamaica, chocolate, conchas and more) collect into a cookbook, and every ingredient, tool and verb is shown and spoken in Mexican Spanish.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f3ead8">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Quiet Kitchen">
+<style>
+@font-face{font-family:'Outfit';font-weight:400;font-display:swap;src:url(fonts/outfit-400.woff2) format('woff2')}
+@font-face{font-family:'Outfit';font-weight:500;font-display:swap;src:url(fonts/outfit-500.woff2) format('woff2')}
+@font-face{font-family:'Outfit';font-weight:600;font-display:swap;src:url(fonts/outfit-600.woff2) format('woff2')}
+@font-face{font-family:'Outfit';font-weight:700;font-display:swap;src:url(fonts/outfit-700.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-weight:600 700;font-display:swap;src:url(fonts/fraunces-600-700.woff2) format('woff2')}
+/* VOICE: warm, unhurried, a few kind words; a grandmother's kitchen in the afternoon
+   IDEA: a sunny Mexican home kitchen; you cook with your fingers and learn the Spanish for everything you touch
+   PICTURE: the counter itself, big, with clay pots, a molcajete and talavera bowls
+   COLOUR+TYPE: cream walls, talavera blue and marigold, warm wood; Fraunces for names, Outfit for everything else
+   LAYOUT: portrait: slim top bar, the Spanish instruction, the counter, word chips at the bottom */
+:root{color-scheme:light;--bg1:#fbf4e6;--bg2:#efe1c6;--ink:#2e2418;--mute:rgba(46,36,24,.68);--acc:#2c5ca8;--acci:#fff;--warm:#e2a23a;--card:#fffaf0;--card2:#f4ead6;--cink:#2e2418;--cmute:#7a6a55;--cline:rgba(60,40,10,.12);--btn:rgba(60,40,10,.07);--good:#3f8a4e}
+body.st-terracota{--bg1:#f8e6d3;--bg2:#e9c7a6;--acc:#b8532a;--warm:#2f7a6a;--card:#fff6ec;--card2:#f3e0cc}
+body.st-jardin{--bg1:#eef4e2;--bg2:#d8e5c4;--acc:#3f7a45;--warm:#e2a23a;--card:#fbfdf5;--card2:#e8f0da}
+body.st-noche{color-scheme:dark;--bg1:#2b3150;--bg2:#141829;--ink:#f6efe2;--mute:rgba(246,239,226,.72);--acc:#ffc65c;--acci:#2b1a00;--warm:#7fa6ff;--card:#232945;--card2:#2e355a;--cink:#f6efe2;--cmute:#b3b8d6;--cline:rgba(255,255,255,.1);--btn:rgba(255,255,255,.1);--good:#7fd69a}
+body.st-bold{color-scheme:dark;--bg1:#000;--bg2:#000;--ink:#fff;--mute:#eee;--acc:#ffd23f;--acci:#000;--warm:#fff;--card:#111;--card2:#222;--cink:#fff;--cmute:#ddd;--cline:rgba(255,255,255,.45);--btn:rgba(255,255,255,.18);--good:#7fff9a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;color:var(--ink);background:linear-gradient(170deg,var(--bg1),var(--bg2));background-attachment:fixed;font:16px/1.4 Outfit,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;padding:0}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;max-width:640px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));gap:10px}
+.iconb{width:44px;height:44px;border-radius:50%;background:var(--btn);display:grid;place-items:center;flex:none}
+h1,h2,h3{margin:0;text-wrap:balance}
+.serif{font-family:Fraunces,Georgia,serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- home ---------- */
+#home{overflow-y:auto;gap:12px}
+#home>*{flex:none}
+.htop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.htop h1{font-family:Fraunces,Georgia,serif;font-size:34px;line-height:1.02;font-weight:700;color:var(--acc)}
+.htop h1 small{display:block;font:500 15px Outfit,system-ui,sans-serif;color:var(--mute);margin-top:2px}
+.hacts{display:flex;gap:8px;margin-left:auto}
+#hero{display:block;width:100%;height:clamp(140px,27vh,240px);border-radius:22px}
+.mcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;text-align:left;background:var(--card);color:var(--cink);border-radius:20px;padding:10px 14px 10px 10px;box-shadow:0 10px 24px -18px rgba(60,40,10,.6);border:1px solid var(--cline);width:100%}
+.mcard b{font-size:20px;display:block;line-height:1.15}
+.mcard span{font-size:14px;color:var(--cmute);display:block;margin-top:2px}
+.mcard .go{width:36px;height:36px;border-radius:50%;background:var(--btn);display:grid;place-items:center}
+.mcard.hi{background:var(--acc);color:var(--acci);border:0}
+.mcard.hi span{color:var(--acci);opacity:.85}
+.mcard.hi .go{background:rgba(255,255,255,.18)}
+.micon{width:58px;height:58px;border-radius:16px;display:block;flex:none;background:var(--card2)}
+.mcard.hi .micon{background:rgba(255,255,255,.9)}
+.bar{height:6px;border-radius:3px;background:var(--btn);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--warm);border-radius:3px}
+
+/* ---------- lists ---------- */
+.top{display:flex;align-items:center;gap:10px;flex:none}
+.top h2{font-family:Fraunces,Georgia,serif;font-size:26px;line-height:1.1;flex:1}
+.top .count{font-size:15px;color:var(--mute);white-space:nowrap}
+.scroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin:0 -4px;padding:0 4px 8px}
+.scroll>*{flex:none}
+.chap{margin:6px 2px 0}
+.chap b{font-family:Fraunces,Georgia,serif;font-size:21px;display:block}
+.chap span{font-size:14px;color:var(--mute)}
+.rrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;text-align:left;background:var(--card);color:var(--cink);border-radius:18px;padding:8px 12px 8px 8px;border:1px solid var(--cline);width:100%}
+.rrow b{display:block;font-size:18px;line-height:1.15}
+.rrow span{display:block;font-size:14px;color:var(--cmute)}
+.rrow canvas{width:64px;height:64px;border-radius:14px;background:var(--card2)}
+.rrow canvas.new{filter:grayscale(.75) opacity(.75)}
+.badge{font-size:13px;font-weight:600;border-radius:12px;padding:3px 9px;background:var(--btn);white-space:nowrap}
+.badge.house{background:var(--warm);color:#fff}
+.badge.prog{background:var(--acc);color:var(--acci)}
+
+/* ---------- cooking ---------- */
+#cook{gap:8px}
+.hud{display:flex;align-items:center;gap:8px;flex:none}
+.hud .ttl{flex:1;display:flex;flex-direction:column;line-height:1.1}
+.hud .ttl b{font-family:Fraunces,Georgia,serif;font-size:19px;overflow-wrap:anywhere}
+.hud .ttl span{font-size:13.5px;color:var(--mute)}
+.instr{flex:none;display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);color:var(--cink);border:1px solid var(--cline);border-radius:18px;padding:8px 12px;width:100%}
+.instr div{flex:1}
+.instr b{display:block;font-family:Fraunces,Georgia,serif;font-size:23px;line-height:1.12}
+.instr span{display:block;font-size:15px;color:var(--cmute);margin-top:2px}
+.instr svg{color:var(--acc)}
+#karea{flex:1;min-height:180px;position:relative;border-radius:22px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--cline)}
+#kc{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#hand{position:absolute;left:0;top:0;width:46px;height:46px;pointer-events:none;z-index:3;transition:transform .05s linear;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+#hand svg{width:100%;height:100%;display:block}
+#kPop{position:absolute;left:50%;top:12%;transform:translateX(-50%);background:rgba(255,250,240,.96);color:#2e2418;border-radius:16px;padding:6px 14px;text-align:center;pointer-events:none;z-index:4;box-shadow:0 8px 24px -10px rgba(0,0,0,.5);max-width:90%}
+#kPop b{display:block;font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1.15}
+#kPop small{display:block;font-size:14px;color:#7a6a55}
+#kPop.show{animation:popin 1.7s ease-out forwards}
+@keyframes popin{0%{opacity:0;transform:translate(-50%,8px)}12%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0}}
+#kDone{position:absolute;right:12px;bottom:12px;z-index:5;min-height:52px;padding:8px 22px;border-radius:26px;background:var(--acc);color:var(--acci);font-weight:700;font-size:19px;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);animation:rise .4s ease-out}
+.tip{flex:none;background:var(--acc);color:var(--acci);border-radius:14px;padding:7px 12px;font-size:15.5px;line-height:1.3;text-align:center;animation:rise .4s ease-out}
+@keyframes rise{from{transform:translateY(8px);opacity:0}}
+.chips{display:flex;gap:6px;overflow-x:auto;flex:none;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:44px;padding:4px 12px;border-radius:14px;background:var(--card);border:1px solid var(--cline);color:var(--cink);text-align:left;line-height:1.15;transition:background .2s}
+.chip b{font-size:15.5px;font-weight:600;white-space:nowrap}
+.chip small{font-size:12.5px;color:var(--cmute);white-space:nowrap}
+.chip:first-child{background:var(--card2)}
+.chip.said{background:var(--warm);color:#fff}
+.chip.said small{color:#fff}
+.kfoot{display:flex;align-items:center;gap:8px;flex:none}
+#kDots{display:flex;gap:4px;flex:1;align-items:center}
+#kDots i{flex:1;height:6px;border-radius:3px;background:var(--btn);overflow:hidden;max-width:46px}
+#kDots i.d{background:var(--good)}
+#kDots i b{display:block;height:100%;background:var(--warm);transition:width .2s}
+
+/* ---------- sheets ---------- */
+.modal{position:fixed;inset:0;display:grid;place-items:center;background:rgba(30,20,8,.45);padding:14px;z-index:100}
+.sheet{background:var(--card);color:var(--cink);border-radius:24px;padding:18px 16px 14px;width:min(100%,430px);max-height:100%;overflow-y:auto;box-shadow:0 20px 50px -20px rgba(0,0,0,.6);border:1px solid var(--cline);animation:rise .3s ease-out}
+.sheet h2{font-family:Fraunces,Georgia,serif;font-size:27px;line-height:1.1;text-align:center;margin-bottom:4px}
+.sheet .sub{text-align:center;color:var(--cmute);margin:0 0 6px}
+.sheet p{margin:6px 0;color:var(--cmute)}
+.lbl{font-size:14px;font-weight:600;margin:14px 0 6px;color:var(--cmute)}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{min-height:44px;padding:6px 14px;border-radius:22px;background:var(--btn);font-weight:600;font-size:15px}
+.opts button[aria-pressed=true]{background:var(--acc);color:var(--acci)}
+.wchips{display:flex;flex-wrap:wrap;gap:6px}
+.wchips .chip{background:var(--card2)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;border-top:1px solid var(--cline)}
+.row:first-of-type{border-top:0}
+.row span{flex:1}
+.row small{display:block;color:var(--cmute);font-size:13px}
+.sw{width:54px;height:32px;border-radius:16px;background:var(--btn);position:relative;flex:none;transition:background .2s}
+.sw::after{content:'';position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.sw[aria-checked=true]{background:var(--acc)}
+.sw[aria-checked=true]::after{transform:translateX(22px)}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+.big{display:block;width:100%;min-height:52px;border-radius:16px;background:var(--acc);color:var(--acci);font-weight:700;font-size:18px;margin-top:14px;padding:8px}
+.big.soft{background:var(--btn);color:var(--cink);margin-top:8px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.pair .big{margin-top:14px}
+.closer{position:sticky;top:-18px;float:right;margin:-6px -6px 0 0;z-index:2}
+#rPic,#endPic{display:block;width:100%;height:170px;border-radius:18px;background:var(--card2)}
+.rules{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.rules li{display:flex;gap:12px;align-items:center;font-size:16px}
+.rules li i{width:40px;height:40px;border-radius:12px;background:var(--card2);display:grid;place-items:center;flex:none;font-style:normal;color:var(--acc)}
+#endM .sheet{text-align:center}
+.endline{font-size:17px;margin-top:8px}
+.ribbon{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 12px;border-radius:14px;background:var(--warm);color:#fff;font-weight:600}
+
+/* ---------- words, results ---------- */
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;text-align:left;width:100%;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--cline);color:var(--cink)}
+.wrow b{font-size:18px;font-family:Fraunces,Georgia,serif}
+.wrow span{color:var(--cmute);font-size:15px}
+.wrow small{grid-column:1/-1;color:var(--cmute);font-size:13.5px}
+.wrow.unmet{opacity:.5}
+.wrow svg{color:var(--acc);grid-row:1/3;grid-column:2}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.tile{background:var(--card);border-radius:16px;padding:10px 12px;border:1px solid var(--cline);color:var(--cink)}
+.tile b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tile span{font-size:14px;color:var(--cmute)}
+.card{background:var(--card);border-radius:18px;padding:12px;border:1px solid var(--cline);color:var(--cink)}
+.card h3{font-size:18px;margin-bottom:6px}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-top:1px solid var(--cline);font-size:15px}
+.li:first-child{border-top:0}
+.li small{color:var(--cmute);font-size:13.5px}
+.li .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns button{min-height:44px;padding:8px 16px;border-radius:14px;background:var(--btn);font-weight:600}
+textarea{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace;border-radius:12px;border:1px solid var(--cline);background:var(--card2);color:var(--cink);padding:8px;margin-top:8px}
+.note{font-size:13.5px;color:var(--mute);text-align:center;margin:0}
+.empty{color:var(--cmute);text-align:center;padding:10px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-say" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 013 0V11m0-1.5a1.5 1.5 0 013 0V11m0-.5a1.5 1.5 0 013 0V15a6 6 0 01-6 6h-1a6 6 0 01-5-2.7L3.6 14a1.5 1.5 0 012.5-1.7L8 14.5V11"/></symbol>
+  <symbol id="i-style" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 010-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 014 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 010 4h-.1a1.7 1.7 0 00-1.5 1z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.7-2.5 2-2.5 3.5M12 17h.01"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5M8 7h7"/></symbol>
+  <symbol id="i-words" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="i-drag" viewBox="0 0 24 24"><path d="M5 12h14M15 8l4 4-4 4"/><circle cx="5" cy="12" r="2"/></symbol>
+  <symbol id="i-swipe" viewBox="0 0 24 24"><path d="M12 3v18M8 17l4 4 4-4"/></symbol>
+  <symbol id="i-circle" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-3-6.2"/><path d="M17 2v4h-4"/></symbol>
+  <symbol id="i-hold" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 14c2-6 14-6 16 0"/><path d="M17 10l3 4-4 1"/><ellipse cx="12" cy="18" rx="7" ry="2"/></symbol>
+</svg>
+
+<!-- home -->
+<section class="scr" id="home">
+  <div class="htop">
+    <h1>Quiet Kitchen<small>Cocina tranquila</small></h1>
+    <div class="hacts">
+      <button class="iconb" id="hHelp" aria-label="How to play"><svg class="i"><use href="#i-help"/></svg></button>
+      <button class="iconb" id="hStats" aria-label="Results"><svg class="i"><use href="#i-chart"/></svg></button>
+      <button class="iconb" id="hStyle" aria-label="Style and sound"><svg class="i"><use href="#i-style"/></svg></button>
+    </div>
+  </div>
+  <canvas id="hero" aria-hidden="true"></canvas>
+  <button class="mcard hi" id="cCont" hidden><canvas class="micon" id="cContIc"></canvas><div><b id="cContT">Continue</b><span id="cContSub"></span></div><i class="go"><svg class="i"><use href="#i-go"/></svg></i></button>
+  <button class="mcard" id="cStart" hidden><canvas class="micon" id="cStartIc"></canvas><div><b>Start here</b><span>Agua de limón · Limeade</span></div><i class="go"><svg class="i"><use href="#i-go"/></svg></i></button>
+  <button class="mcard" id="cDaily"><canvas class="micon" id="cDailyIc"></canvas><div><b>Receta del día</b><span id="cDailySub"></span></div><i class="go"><svg class="i"><use href="#i-go"/></svg></i></button>
+  <button class="mcard" id="cBook"><canvas class="micon" id="cBookIc"></canvas><div><b>Recetario</b><span id="cBookSub"></span><div class="bar"><i id="cBookBar"></i></div></div><i class="go"><svg class="i"><use href="#i-go"/></svg></i></button>
+  <button class="mcard" id="cWords"><canvas class="micon" id="cWordsIc"></canvas><div><b>Palabras</b><span id="cWordsSub"></span></div><i class="go"><svg class="i"><use href="#i-go"/></svg></i></button>
+</section>
+
+<!-- cookbook -->
+<section class="scr" id="book" hidden>
+  <div class="top"><button class="iconb" id="bBack" aria-label="Home"><svg class="i"><use href="#i-back"/></svg></button><h2>Recetario</h2><span class="count" id="bCount"></span></div>
+  <div class="scroll" id="bList"></div>
+</section>
+
+<!-- words -->
+<section class="scr" id="words" hidden>
+  <div class="top"><button class="iconb" id="wBack" aria-label="Home"><svg class="i"><use href="#i-back"/></svg></button><h2>Palabras</h2><span class="count" id="wCount"></span></div>
+  <div class="opts" id="wTabs"></div>
+  <div class="scroll" id="wList"></div>
+</section>
+
+<!-- cooking -->
+<section class="scr" id="cook" hidden>
+  <div class="hud">
+    <button class="iconb" id="kBack" aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button>
+    <div class="ttl"><b id="kTitle"></b><span id="kStep"></span></div>
+    <button class="iconb" id="kHand" aria-label="Show me how"><svg class="i"><use href="#i-hand"/></svg></button>
+    <button class="iconb" id="kStyle" aria-label="Style and sound"><svg class="i"><use href="#i-style"/></svg></button>
+  </div>
+  <button class="instr" id="kInstr" aria-label="Hear the instruction"><div><b id="kEs"></b><span id="kEn"></span></div><svg class="i"><use href="#i-say"/></svg></button>
+  <div class="tip" id="kTip" hidden></div>
+  <div id="karea">
+    <canvas id="kc" aria-label="The kitchen counter"></canvas>
+    <div id="hand" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 013 0V11m0-1.5a1.5 1.5 0 013 0V11m0-.5a1.5 1.5 0 013 0V15a6 6 0 01-6 6h-1a6 6 0 01-5-2.7L3.6 14a1.5 1.5 0 012.5-1.7L8 14.5V11" fill="#fff" stroke="#222" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
+    <div id="kPop" hidden></div>
+    <button id="kDone" hidden>Listo</button>
+  </div>
+  <div class="chips" id="kChips"></div>
+  <div class="kfoot"><div id="kDots"></div></div>
+</section>
+
+<!-- results -->
+<section class="scr" id="stats" hidden>
+  <div class="top"><button class="iconb" id="sBack" aria-label="Home"><svg class="i"><use href="#i-back"/></svg></button><h2>Results</h2></div>
+  <div class="scroll">
+    <div class="tiles" id="sTiles"></div>
+    <div class="card"><h3>By recipe</h3><div id="sRec"></div></div>
+    <div class="card"><h3>Recent</h3><div id="sList"></div></div>
+    <div class="btns"><button id="csvBtn">Copy CSV</button><button id="impBtn">Import</button><button id="resetBtn">Clear</button></div>
+    <div id="csvBox"></div>
+    <p class="note" id="sync">Results are saved on this device.</p>
+  </div>
+</section>
+
+<!-- a recipe card -->
+<div class="modal" id="recipeM" hidden><div class="sheet">
+  <button class="iconb closer" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+  <canvas id="rPic" aria-hidden="true"></canvas>
+  <h2 id="rName" style="margin-top:10px"></h2><p class="sub" id="rEn"></p>
+  <div class="lbl">Ingredientes</div><div class="wchips" id="rIng"></div>
+  <div class="lbl">Utensilios</div><div class="wchips" id="rTools"></div>
+  <p class="note" id="rMeta" style="margin-top:12px"></p>
+  <div class="pair" id="rBtns"></div>
+</div></div>
+
+<!-- style and sound -->
+<div class="modal" id="styleM" hidden><div class="sheet">
+  <button class="iconb closer" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+  <h2>Style</h2>
+  <div class="lbl">Kitchen</div><div class="opts" id="stOpts"></div>
+  <div class="lbl">Spanish</div>
+  <div class="row"><span>Show English</span><button class="sw" role="switch" data-o="english" aria-label="Show English"></button></div>
+  <div class="row"><span>Say words as I cook</span><button class="sw" role="switch" data-s="words" aria-label="Say words as I cook"></button></div>
+  <div class="row"><span>Read each step aloud</span><button class="sw" role="switch" data-s="steps" aria-label="Read each step aloud"></button></div>
+  <div class="row"><span>Voice speed</span></div><div class="opts" id="rateOpts"></div>
+  <div id="voiceBox"></div>
+  <div class="lbl">Sound</div>
+  <div class="row"><span>Music</span><button class="sw" role="switch" data-s="music" aria-label="Music"></button></div>
+  <div class="row"><span>Kitchen sounds</span><button class="sw" role="switch" data-s="amb" aria-label="Kitchen sounds"></button></div>
+  <div class="row"><span>Effects</span><button class="sw" role="switch" data-s="sfx" aria-label="Effects"></button></div>
+  <div class="row"><span>Volume</span></div>
+  <input type="range" id="vol" min="0" max="1" step="0.05" aria-label="Volume">
+  <div class="lbl">Play</div>
+  <div class="row"><span>Show me how when I pause</span><button class="sw" role="switch" data-p="hints" aria-label="Show me how when I pause"></button></div>
+  <div class="row"><span>Vibrate</span><button class="sw" role="switch" data-p="vib" aria-label="Vibrate"></button></div>
+  <button class="big" data-close>Done</button>
+</div></div>
+
+<!-- how to play -->
+<div class="modal" id="helpM" hidden><div class="sheet">
+  <button class="iconb closer" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+  <h2>How to cook</h2>
+  <ul class="rules">
+    <li><i><svg class="i"><use href="#i-say"/></svg></i><span>Tap any Spanish word to hear it.</span></li>
+    <li><i><svg class="i"><use href="#i-drag"/></svg></i><span>Drag things into the pot.</span></li>
+    <li><i><svg class="i"><use href="#i-swipe"/></svg></i><span>Swipe down to chop.</span></li>
+    <li><i><svg class="i"><use href="#i-circle"/></svg></i><span>Circle your finger to stir.</span></li>
+    <li><i><svg class="i"><use href="#i-hold"/></svg></i><span>Hold to squeeze or blend.</span></li>
+    <li><i><svg class="i"><use href="#i-flip"/></svg></i><span>Tap to flip when it glows.</span></li>
+    <li><i><svg class="i"><use href="#i-hand"/></svg></i><span>Stuck? The hand shows you how.</span></li>
+  </ul>
+  <p>No timer, and nothing burns. Leave whenever you like: every step saves as you go.</p>
+  <button class="big soft" id="tipsAgain">Show the first-time tips again</button>
+  <button class="big" id="helpStart">Cook Agua de limón</button>
+</div></div>
+
+<!-- finished -->
+<div class="modal" id="endM" hidden><div class="sheet">
+  <canvas id="endPic" aria-hidden="true"></canvas>
+  <h2 id="endT" style="margin-top:10px">¡Buen provecho!</h2>
+  <p class="sub" id="endName"></p>
+  <div class="endline" id="endLine"></div>
+  <div id="endRib"></div>
+  <div class="pair"><button class="big soft" id="endBook">Recetario</button><button class="big" id="endNext"></button></div>
+</div></div>
+
+<script src="js/settings.js"></script>
+<script src="js/words.js"></script>
+<script src="js/recipes.js"></script>
+<script src="js/art.js"></script>
+<script src="js/vessels.js"></script>
+<script src="js/steps.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/coach.js"></script>
+<script src="js/kitchen.js"></script>
+<script src="js/app.js"></script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"&&location.hostname!=="appassets.androidplatform.net"&&!window.claude)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{}))</script>
+</body></html>
