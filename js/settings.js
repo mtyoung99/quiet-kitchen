@@ -11,7 +11,7 @@ const dur=s=>{s=Math.max(0,Math.round(s));if(s<60)return s+'s';const m=Math.floo
 
 /* ---------- options ---------- */
 // look: kitchen style, show English under the Spanish
-let OPT=Object.assign({style:'talavera',english:true},store.get('qk-style-v1',{}));
+let OPT=Object.assign({style:'talavera',english:true,bg:'',bgmove:true},store.get('qk-style-v1',{}));
 // sound: effects, music, kitchen sounds, volume; Spanish voice: say ingredient names as you cook, read each step, speed, chosen voice
 let SO=Object.assign({sfx:true,music:true,amb:true,vol:.6,mute:false,words:true,steps:false,rate:.9,voiceName:''},store.get('qk-sound-v1',{}));
 // play: vibration, the pointing hand, first-time tips seen

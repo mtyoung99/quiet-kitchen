@@ -27,6 +27,10 @@ body.st-terracota{--bg1:#f8e6d3;--bg2:#e9c7a6;--acc:#b8532a;--warm:#2f7a6a;--car
 body.st-jardin{--bg1:#eef4e2;--bg2:#d8e5c4;--acc:#3f7a45;--warm:#e2a23a;--card:#fbfdf5;--card2:#e8f0da}
 body.st-noche{color-scheme:dark;--bg1:#2b3150;--bg2:#141829;--ink:#f6efe2;--mute:rgba(246,239,226,.72);--acc:#ffc65c;--acci:#2b1a00;--warm:#7fa6ff;--card:#232945;--card2:#2e355a;--cink:#f6efe2;--cmute:#b3b8d6;--cline:rgba(255,255,255,.1);--btn:rgba(255,255,255,.1);--good:#7fd69a}
 body.st-bold{color-scheme:dark;--bg1:#000;--bg2:#000;--ink:#fff;--mute:#eee;--acc:#ffd23f;--acci:#000;--warm:#fff;--card:#111;--card2:#222;--cink:#fff;--cmute:#ddd;--cline:rgba(255,255,255,.45);--btn:rgba(255,255,255,.18);--good:#7fff9a}
+/* a chosen background (Style > Background) behind a light kitchen: text and buttons straight on it turn light */
+[data-bdx] body:is(.st-talavera,.st-terracota,.st-jardin){--ink:#f5f0e2;--mute:rgba(245,240,226,.8);--btn:rgba(255,255,255,.16)}
+[data-bdx] body:is(.st-talavera,.st-terracota,.st-jardin) .htop h1{color:#fbeed3}
+[data-bdx] body:is(.st-talavera,.st-terracota,.st-jardin) :is(.mcard,.rrow,.instr,.chip,.sheet,.wchips,.tile,.card,textarea,.rules,.wrow){--ink:#2e2418;--mute:rgba(46,36,24,.68);--btn:rgba(60,40,10,.07);color:var(--cink)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -272,6 +276,7 @@ textarea{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace;border
   <button class="iconb closer" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
   <h2>Style</h2>
   <div class="lbl">Kitchen</div><div class="opts" id="stOpts"></div>
+  <div class="lbl">Background</div><div id="bgSet"></div>
   <div class="lbl">Spanish</div>
   <div class="row"><span>Show English</span><button class="sw" role="switch" data-o="english" aria-label="Show English"></button></div>
   <div class="row"><span>Say words as I cook</span><button class="sw" role="switch" data-s="words" aria-label="Say words as I cook"></button></div>
@@ -318,6 +323,7 @@ textarea{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace;border
   <div class="pair"><button class="big soft" id="endBook">Recetario</button><button class="big" id="endNext"></button></div>
 </div></div>
 
+<script src="js/backdrop.js"></script>
 <script src="js/settings.js"></script>
 <script src="js/words.js"></script>
 <script src="js/recipes.js"></script>

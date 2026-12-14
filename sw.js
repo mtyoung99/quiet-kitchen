@@ -2,9 +2,9 @@
 // on the first open; the time stamp skips GitHub's 10-minute server copy) and fall back to the saved copy offline.
 // Other files are served from the saved copy and refreshed in the background.
 // Bump CACHE with every update.
-const CACHE = 'kitchen-v1';
+const CACHE = 'kitchen-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
-  'js/settings.js', 'js/words.js', 'js/recipes.js', 'js/art.js', 'js/vessels.js', 'js/steps.js', 'js/sound.js', 'js/voice.js',
+  'js/backdrop.js', 'js/settings.js', 'js/words.js', 'js/recipes.js', 'js/art.js', 'js/vessels.js', 'js/steps.js', 'js/sound.js', 'js/voice.js',
   'js/coach.js', 'js/kitchen.js', 'js/app.js', 'fonts/fraunces-600-700.woff2',
   'fonts/outfit-400.woff2', 'fonts/outfit-500.woff2', 'fonts/outfit-600.woff2', 'fonts/outfit-700.woff2'];
 self.addEventListener('install', e => {
