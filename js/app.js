@@ -141,20 +141,26 @@ async function pump(){if(upBusy)return;upBusy=true;while(up.length){const r=up.s
 
 /* ---------- style and sound ---------- */
 const STYLES=[['talavera','Talavera'],['terracota','Terracota'],['jardin','Jardín'],['noche','Noche'],['bold','High contrast']];
-function applyStyle(){document.body.className='st-'+OPT.style;const tc={talavera:'#f3ead8',terracota:'#f2d7bd',jardin:'#e8efd9',noche:'#2a2f45',bold:'#000'}[OPT.style];document.querySelector('meta[name=theme-color]').content=tc;heroBg=null}
+const darkStyle=()=>OPT.style==='noche'||OPT.style==='bold';
+function applyStyle(){document.body.className='st-'+OPT.style;
+  // a chosen background (the same set as Solitaire's tables) sits behind the screens; the counter keeps its own look
+  const edge=BACKDROP.set(OPT.bg,OPT.bgmove,darkStyle());
+  const tc=edge||{talavera:'#f3ead8',terracota:'#f2d7bd',jardin:'#e8efd9',noche:'#2a2f45',bold:'#000'}[OPT.style];document.querySelector('meta[name=theme-color]').content=tc;BACKDROP.bars(tc);heroBg=null}
 function openStyle(){$('styleM').hidden=false;SND.init();SND.fx('page');syncStyle()}
 function syncStyle(){
+  BACKDROP.picker($('bgSet'),{value:OPT.bg,move:OPT.bgmove,night:darkStyle(),orig:{name:'Original',bg:'linear-gradient(170deg,var(--bg1),var(--bg2))'},accent:'var(--acc)',swClass:'sw',rowClass:'row',
+    onChange:(v,mv)=>{OPT.bg=v;OPT.bgmove=mv;saveOPT();applyStyle();syncStyle();KITCHEN.restyle();SND.fx('tap')}});
   $('stOpts').innerHTML=STYLES.map(([k,n])=>`<button data-k="${k}" aria-pressed="${OPT.style===k}">${n}</button>`).join('');
   $('stOpts').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{OPT.style=b.dataset.k;saveOPT();applyStyle();syncStyle();KITCHEN.restyle();SND.fx('tap')}));
   $('rateOpts').innerHTML=[[.7,'Slow'],[.9,'Normal']].map(([v,n])=>`<button data-v="${v}" aria-pressed="${Math.abs(SO.rate-v)<.05}">${n}</button>`).join('');
   $('rateOpts').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{SO.rate=+b.dataset.v;saveSO();syncStyle();VOICE.speak('la tortilla')}));
-  document.querySelectorAll('#styleM .sw').forEach(b=>{const o=b.dataset.o,s=b.dataset.s,p=b.dataset.p;b.setAttribute('aria-checked',String(o?!!OPT[o]:s?SO[s]!==false:!!PLAY[p]))});
+  document.querySelectorAll('#styleM .sw:not([data-bdxmove])').forEach(b=>{const o=b.dataset.o,s=b.dataset.s,p=b.dataset.p;b.setAttribute('aria-checked',String(o?!!OPT[o]:s?SO[s]!==false:!!PLAY[p]))});
   $('vol').value=SO.vol;
   const vs=VOICE.voices();if(!VOICE.isApp&&vs.length>1){$('voiceBox').innerHTML='<div class="row"><span>Voice</span></div><div class="opts" id="vOpts">'+vs.slice(0,6).map(v=>`<button data-n="${esc(v.name)}" aria-pressed="${(SO.voiceName||(VOICE.pick()||{}).name)===v.name}">${esc(v.name.replace(/Microsoft |Google |Online|\(Natural\)| - .*$/g,'').trim().slice(0,22))} <small>${esc(v.lang)}</small></button>`).join('')+'</div>';
     $('vOpts').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{SO.voiceName=b.dataset.n;saveSO();syncStyle();VOICE.speak('el molcajete')}))}
   else $('voiceBox').innerHTML=VOICE.hasSpanish()?'':'<p class="note" style="text-align:left">No Spanish voice found on this phone. In Android settings, under Text-to-speech, add Spanish (Mexico or United States).</p>';
 }
-document.querySelectorAll('#styleM .sw').forEach(b=>b.addEventListener('click',()=>{const o=b.dataset.o,s=b.dataset.s,p=b.dataset.p;
+document.querySelectorAll('#styleM .sw:not([data-bdxmove])').forEach(b=>b.addEventListener('click',()=>{const o=b.dataset.o,s=b.dataset.s,p=b.dataset.p;
   if(o){OPT[o]=!OPT[o];saveOPT();KITCHEN.restyle()}else if(s){SO[s]=SO[s]===false;saveSO();SND.apply();if(s==='words'&&SO.words)VOICE.speak('la cebolla')}else{PLAY[p]=!PLAY[p];savePLAY();if(p==='vib'&&PLAY.vib)buzz(30)}syncStyle();SND.fx('tap')}));
 $('vol').addEventListener('input',()=>{SO.vol=+$('vol').value;saveSO();SND.apply()});$('vol').addEventListener('change',()=>SND.test());
 $('tipsAgain').addEventListener('click',()=>{PLAY.seen={};savePLAY();$('tipsAgain').textContent='Tips will show again';SND.fx('tap')});
